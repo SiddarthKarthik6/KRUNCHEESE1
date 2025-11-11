@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rich Red Background</title>
+  <style>
+    :root {
+      --rich-red: #b30000; /* background */
+      --gold: #ffd047;     /* accent + text */
+      --hazard-red: #ff1a1a;
+      --hazard-yellow: #ffd447;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--rich-red);
+      color: var(--gold);
+      font-family: "Sora", "Poppins", "Inter", "Segoe UI", sans-serif;
+      display: grid;
+      place-items: center;
+      line-height: 1.5;
+    }
+
+    .hero {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      gap: 1.5rem;
+      padding: 2rem;
+      width: 100%;
+      max-width: 100vw;
+      box-sizing: border-box;
+    }
+
+    .logo-frame {
+      display: grid;
+      place-items: center;
+      width: clamp(140px, 28vw, 260px);
+      aspect-ratio: 1;
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: clamp(12px, 3vw, 28px);
+    }
+
+    .logo-badge {
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Background video band (below the logo) */
+    .video-band {
+      position: relative;
+      width: 100%;
+      max-width: min(1120px, 92vw);
+      height: clamp(280px, 42vh, 620px);
+      margin-top: 0.5rem;
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      overflow: hidden;
+      box-sizing: border-box;
+      z-index: 0; /* sit behind following content but in normal flow */
+    }
+
+    /* Hazard tape banner */
+    .hazard-section {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: clamp(1rem, 2vw, 2rem) 0;
+      perspective: 1200px;
+    }
+
+    .hazard-tape {
+      position: relative;
+      width: min(1100px, 92vw);
+      border-radius: 18px;
+      overflow: hidden;
+      transform: rotate(-2deg);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(0, 0, 0, 0.25);
+      background-image: repeating-linear-gradient(135deg, var(--hazard-red) 0 28px, var(--hazard-yellow) 28px 56px);
+    }
+
+    .hazard-tape::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(1px);
+      opacity: 0.15;
+    }
+
+    .tape-text {
+      position: relative;
+      display: flex;
+      gap: 2rem;
+      padding: clamp(0.75rem, 2vw, 1.35rem) clamp(1.5rem, 3vw, 2.5rem);
+      text-transform: uppercase;
+      font-size: clamp(1.25rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: #140000;
+      mix-blend-mode: multiply;
+      animation: tape-scroll 6s linear infinite;
+      white-space: nowrap;
+    }
+
+    .tape-text span {
+      display: inline-block;
+    }
+
+    @keyframes tape-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .video-band::before,
+    .video-band::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .video-band::before { top: 18px; }
+    .video-band::after { bottom: 18px; }
+
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.02);
+      pointer-events: none; /* don't block gestures for the animations below */
+      will-change: transform;
+    }
+
+    .eyebrow {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 40ch;
+      font-size: clamp(0.95rem, 1.2rem, 1.15rem);
+    }
+
+    .motion-area {
+      display: grid;
+      gap: 1rem;
+      place-items: center;
+      margin-top: 1rem;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 0 1rem;
+    }
+
+    .demo-board {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(0.75rem, 2vw, 1rem);
+      padding: clamp(1rem, 2.5vw, 1.25rem);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      width: 100%;
+      max-width: min(400px, 90vw);
+      aspect-ratio: 1;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      touch-action: none; /* allow touch move without scrolling */
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: pointer; /* hint interactivity on desktop */
+    }
+
+    .circle {
+      width: 100%;
+      height: 0;
+      padding-bottom: 100%;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      border: 2px solid var(--gold);
+      transition: transform 150ms ease, background-size 200ms ease;
+      position: relative;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Zoom effect without distorting aspect ratio: increase background-size */
+    .circle.zoomed {
+      background-size: 120%;
+    }
+
+    /* Expanded single-image view filling the board */
+    .expanded-view {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 2;
+      opacity: 0;
+      transform: scale(0.98);
+      transition: opacity 220ms ease, transform 220ms ease;
+      pointer-events: none; /* let clicks pass to board/circles */
+    }
+
+    .expanded-view.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .circle:nth-child(1) {
+      background-image: url("static/sweet 1.jpg");
+    }
+
+    .circle:nth-child(2) {
+      background-image: url("static/sweet 2.jpg");
+    }
+
+    .circle:nth-child(3) {
+      background-image: url("static/sweet 3.jpg");
+    }
+
+    .circle:nth-child(4) {
+      background-image: url("static/sweet 4.jpg");
+    }
+
+    .revert {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.6rem 1.8rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .revert:hover {
+      background: var(--gold);
+      color: var(--rich-red);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 1.5rem 1rem;
+        gap: 1.25rem;
+      }
+
+      .logo-frame {
+        width: clamp(120px, 35vw, 200px);
+      }
+
+      .motion-area {
+        padding: 0 0.5rem;
+      }
+
+      .demo-board {
+        max-width: min(350px, 85vw);
+        gap: clamp(0.5rem, 1.5vw, 0.75rem);
+        padding: clamp(0.75rem, 2vw, 1rem);
+      }
+
+      .revert {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 1rem 0.75rem;
+        gap: 1rem;
+      }
+
+      .demo-board {
+        max-width: min(300px, 90vw);
+      }
+    }
+
+    .css-transforms-area {
+      display: grid;
+      place-items: center;
+      margin-top: 2rem;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 0 1rem;
+    }
+
+    #CSStransforms {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: min(600px, 90vw);
+    }
+
+    .square.el {
+      width: clamp(120px, 15vw, 180px);
+      height: clamp(120px, 15vw, 180px);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-sizing: border-box;
+    }
+
+    .el-smoothy {
+      background-image: url("smoothy 1.jpg");
+    }
+
+    .el-drink {
+      background-image: url("drink 2.jpg");
+    }
+
+    @media (max-width: 768px) {
+      .css-transforms-area {
+        padding: 0 0.5rem;
+      }
+
+      #CSStransforms {
+        gap: 2rem;
+      }
+
+      .square.el {
+        width: clamp(100px, 20vw, 150px);
+        height: clamp(100px, 20vw, 150px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      #CSStransforms {
+        gap: 1.5rem;
+      }
+
+      .square.el {
+        width: clamp(90px, 25vw, 130px);
+        height: clamp(90px, 25vw, 130px);
+      }
+    }
+
+    /* Desktop polish */
+    @media (min-width: 1024px) {
+      .hero {
+        gap: 2rem;
+        padding: 3rem 2rem;
+      }
+
+      .logo-frame {
+        width: clamp(220px, 22vw, 300px);
+        border-width: 3px;
+        border-radius: 28px;
+        padding: clamp(18px, 2vw, 32px);
+      }
+
+      .video-band {
+        max-width: min(1280px, 86vw);
+        height: clamp(380px, 48vh, 720px);
+        border-width: 3px;
+        border-radius: 28px;
+      }
+
+      .demo-board {
+        max-width: min(560px, 52vw);
+        gap: 1.25rem;
+        padding: 1.25rem 1.5rem;
+        border-width: 3px;
+        border-radius: 28px;
+      }
+
+      .square.el {
+        width: clamp(160px, 14vw, 220px);
+        height: clamp(160px, 14vw, 220px);
+        border-width: 3px;
+        border-radius: 16px;
+      }
+
+      .revert {
+        font-size: 1rem;
+        padding: 0.7rem 2rem;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .video-band {
+        max-width: 1400px;
+      }
+      .demo-board {
+        max-width: 640px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" role="main">
+    <div class="logo-frame">
+      <img class="logo-badge" src="rich red logo.jpg" alt="Kruncheese logo in spotlight" />
+    </div>
+    <section class="video-band" aria-label="Brand vibe video">
+      <video class="bg-video" src="kch.mp4" muted playsinline autoplay loop preload="metadata"></video>
+    </section>
+    <section class="hazard-section" aria-label="Cheese alert marquee">
+      <div class="hazard-tape">
+        <div class="tape-text" aria-hidden="true">
+          <span>CHEESE ALERT ✦ CHEESE ALERT ✦ CHEESE ALERT ✦</span>
+          <span>CHEESE ALERT ✦ CHEESE ALERT ✦ CHEESE ALERT ✦</span>
+        </div>
+      </div>
+    </section>
+    <p class="eyebrow"></p>
+    <h1 class="title"></h1>
+    <p class="subtitle"></p>
+    <section class="motion-area" id="motion-area" aria-label="Animated flavor spotlight">
+      <div class="demo-board" id="motion-board">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="expanded-view" id="expanded-view" aria-hidden="true"></div>
+      </div>
+      <button class="revert" type="button">corn dogs</button>
+    </section>
+    <section class="css-transforms-area" aria-label="CSS Transforms Animation">
+      <div id="CSStransforms">
+        <div class="square el el-smoothy"></div>
+        <div class="square el el-drink"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module">
+    import anime from "https://cdn.skypack.dev/animejs@4.0.0";
+
+    const board = document.querySelector("#motion-board");
+    const revertButton = document.querySelector(".revert");
+
+    const expandedView = document.getElementById("expanded-view");
+    let activeCircleEl = null;
+
+    const hideExpanded = () => {
+      if (expandedView) {
+        expandedView.classList.remove("show");
+        expandedView.setAttribute("aria-hidden", "true");
+        expandedView.style.backgroundImage = "";
+      }
+      board.querySelectorAll(".circle.zoomed").forEach(el => el.classList.remove("zoomed"));
+      activeCircleEl = null;
+    };
+
+    const showExpandedFor = (circle) => {
+      // Zoom this circle, unzoom others
+      board.querySelectorAll(".circle").forEach(el => el.classList.remove("zoomed"));
+      circle.classList.add("zoomed");
+      const bg = getComputedStyle(circle).backgroundImage;
+      if (expandedView && bg && bg !== "none") {
+        expandedView.style.backgroundImage = bg;
+        expandedView.classList.add("show");
+        expandedView.setAttribute("aria-hidden", "false");
+      }
+      activeCircleEl = circle;
+    };
+
+    // Start interaction only when the board is clicked
+    board.addEventListener("click", (e) => {
+      const circle = e.target.closest(".circle");
+      if (circle) {
+        // If already expanded on this circle, close it; otherwise switch to this one
+        if (activeCircleEl === circle) {
+          hideExpanded();
+        } else {
+          showExpandedFor(circle);
+        }
+      } else {
+        // Clicked on board whitespace; if expanded, close
+        if (expandedView && expandedView.classList.contains("show")) {
+          hideExpanded();
+        }
+      }
+    });
+
+    // Reset button deactivates and resets
+    const revertAnimatable = () => {
+      hideExpanded();
+    };
+    revertButton.addEventListener("click", revertAnimatable);
+
+    // CSS Transforms Animation - Smoothy (right to left)
+    const smoothyAnim = anime({
+      targets: '.el-smoothy',
+      translateX: -250, // Moves right to left
+      scale: 2,
+      duration: 1500,
+      easing: 'easeInOutQuad',
+      loop: false,
+      autoplay: true,
+    });
+
+    // CSS Transforms Animation - Drink (left to right)
+    const drinkAnim = anime({
+      targets: '.el-drink',
+      translateX: 250, // Moves left to right
+      scale: 2,
+      duration: 1500,
+      easing: 'easeInOutQuad',
+      loop: false,
+      autoplay: true,
+    });
+  </script>
+</body>
+</html>
